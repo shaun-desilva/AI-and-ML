@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252052">
+  <title>Machine Learning · Exam Study Plan</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./lessons.js"></script>
+  <script defer src="./early-lectures.js"></script>
+  <script defer src="./activities.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer id="math-renderer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <a class="skip" href="#lesson">Skip to lecture</a>
+  <header>
+    <div class="wrap hero">
+      <div><p class="eyebrow">IMIT 53302 · MASTER OF INFORMATION TECHNOLOGY</p><h1>Machine Learning</h1>
+      <p>Exam Study Plan · University of Kelaniya</p>
+      <button type="button" id="open-guide">Open exam study guide</button></div>
+      <div class="progress-card">
+        <label for="progress">Study progress</label>
+        <strong id="progress-text">0 of 14 reviewed</strong>
+        <progress id="progress" max="14" value="0"></progress>
+      </div>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <aside><h2 id="lecture-label">Lectures</h2><div id="tabs" role="tablist" aria-orientation="vertical" aria-labelledby="lecture-label"></div></aside>
+    <div>
+      <article id="lesson" role="tabpanel" tabindex="0">
+        <div class="lesson-header"><p id="lecture-number" class="eyebrow"></p><h2 id="title"></h2></div>
+        <p id="source-status" hidden></p>
+        <label id="section-nav" hidden>Jump to a section <select id="section-picker"></select></label>
+        <div id="material"></div>
+        <div id="study-tools" hidden>
+          <button type="button" id="reviewed" aria-pressed="false">Mark as reviewed</button>
+        </div>
+      </article>
+      <nav class="pagination" aria-label="Adjacent lectures">
+        <button id="previous" type="button">← Previous lecture</button>
+        <button id="next" type="button">Next lecture →</button>
+      </nav>
+    </div>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><h2 id="guide-title">Exam study guide</h2><button autofocus>Close</button></form>
+    <div id="guide-material"></div>
+  </dialog>
+  <noscript><p class="wrap">Enable JavaScript to browse lectures and track your progress.</p></noscript>
+</body>
+</html>

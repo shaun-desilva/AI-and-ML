@@ -1,0 +1,86 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #242041;
+  background: #f7f6fc;
+  color-scheme: light;
+  line-height: 1.6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: linear-gradient(120deg, #252052, #523793); color: #fff; }
+.wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+.hero { display: grid; grid-template-columns: 1fr minmax(210px, 260px); align-items: center; gap: 2rem; padding-block: 3.2rem; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin-bottom: .8rem; }
+.hero p:last-child { margin-bottom: 0; color: #eeeaff; }
+.eyebrow { font-size: .77rem; font-weight: 800; letter-spacing: .12em; margin-bottom: .55rem; }
+.progress-card { border: 1px solid #ffffff59; border-radius: 1rem; background: #ffffff12; padding: 1rem 1.25rem; }
+.progress-card label, .progress-card strong { display: block; }
+progress { display: block; width: 100%; height: .65rem; margin-top: .75rem; accent-color: #75ecce; border: 0; border-radius: 1rem; overflow: hidden; }
+progress::-webkit-progress-bar { background: #ffffff31; }
+progress::-webkit-progress-value { background: #75ecce; }
+progress::-moz-progress-bar { background: #75ecce; }
+.layout { display: grid; grid-template-columns: 225px minmax(0, 1fr); gap: 1.5rem; padding-block: 2rem; }
+aside { align-self: start; }
+aside h2 { font-size: 1.1rem; margin-bottom: .6rem; }
+#tabs { display: grid; gap: .35rem; }
+button { font: inherit; font-weight: 650; color: inherit; border: 1px solid #e3def2; border-radius: .65rem; background: #fff; padding: .55rem .8rem; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #7354bd; background: #f1ebff; }
+button:focus-visible, summary:focus-visible, a:focus-visible, article:focus-visible { outline: 3px solid #176f85; outline-offset: 3px; }
+button:disabled { opacity: .48; cursor: default; }
+[role="tab"] { text-align: left; }
+[role="tab"] strong, [role="tab"] small { display: block; }
+[role="tab"] small { margin-top: .15rem; font-weight: 500; line-height: 1.35; }
+[role="tab"][aria-selected="true"] { color: #482899; border-color: #9c86d8; background: #eee7ff; }
+article { overflow-wrap: anywhere; min-height: 16rem; background: #fff; border: 1px solid #e3def2; border-radius: 1rem; overflow: hidden; }
+.lesson-header { padding: 1.5rem clamp(1rem, 4vw, 2rem); background: #eee7ff; color: #432689; }
+.lesson-header h2 { margin-bottom: 0; font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.2; }
+#material, #study-tools { padding: 1.35rem clamp(1rem, 4vw, 2rem); }
+#material:empty { display: none; }
+section + section { margin-top: 1.8rem; }
+details { border: 1px solid #b6e1d6; background: #ebfaf5; padding: .7rem 1rem; margin-block: .6rem; border-radius: .65rem; }
+summary { cursor: pointer; font-weight: 700; }
+details p { margin: .6rem 0 0; }
+pre { overflow-x: auto; padding: 1rem; background: #f1eef9; border-radius: .5rem; }
+img { max-width: 100%; height: auto; }
+.table-scroll, .equation { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .4rem .65rem; border: 1px solid #e3def2; }
+th { background: #f0ebfb; text-align: left; }
+hr { border: 0; border-top: 1px solid #e5e0f0; margin-block: 1.5rem; }
+blockquote { margin-inline: 0; border-left: 3px solid #8d75cb; padding: .55rem .9rem; background: #f3effb; }
+#source-status { margin: 1rem clamp(1rem, 4vw, 2rem) 0; padding: .58rem .8rem; border-radius: .5rem; background: #fff2d8; color: #62431b; }
+#open-guide { margin-top: 1rem; color: #432689; }
+dialog { width: min(820px, calc(100% - 2rem)); max-height: 86vh; padding: 0; border: 1px solid #e3def2; border-radius: 1rem; color: inherit; }
+dialog::backdrop { background: #16132db5; }
+dialog form { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.35rem; background: #eee7ff; }
+dialog h2 { margin: 0; }
+#guide-material { padding: 1.35rem; }
+.activity { margin-block: .8rem; padding: 1rem; border: 1px solid #9fd7cb; border-radius: .75rem; background: #e8f8f4; }
+.activity-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .9rem; }
+.activity label { display: grid; gap: .25rem; font-weight: 650; }
+.activity input { width: 100%; margin: 0; accent-color: #176f70; }
+.activity output { display: block; margin-top: .9rem; padding: .65rem .8rem; border-radius: .5rem; background: #fff; color: #134d4a; font-weight: 650; white-space: pre-line; font-variant-numeric: tabular-nums; }
+.activity-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.activity canvas { display: block; width: 100%; height: auto; margin-top: .65rem; border-radius: .5rem; background: #fff; }
+.quiz fieldset { margin: .75rem 0; padding: .6rem .9rem; border: 1px solid #e3def2; border-radius: .6rem; }
+.quiz legend { padding-inline: .3rem; font-weight: 700; }
+.quiz label { display: flex; align-items: baseline; gap: .55rem; margin-block: .35rem; }
+.quiz input { accent-color: #523793; }
+.quiz output { display: inline-block; margin: .4rem .65rem; font-weight: 700; }
+.quiz fieldset p { margin: .55rem 0 0; color: #134d4a; font-weight: 650; }
+.equation { text-align: center; white-space: pre-wrap; }
+#section-nav:not([hidden]) { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .6rem; margin: 1rem clamp(1rem, 4vw, 2rem) 0; font-weight: 650; }
+#section-picker { min-width: 0; padding: .45rem; border: 1px solid #9c86d8; border-radius: .5rem; background: white; color: inherit; font: inherit; }
+#material section { scroll-margin-top: 1rem; }
+#reviewed { background: #e5f8ee; color: #105e48; }
+.pagination { display: flex; justify-content: space-between; gap: .5rem; margin-top: .85rem; }
+.skip { position: absolute; left: 1rem; top: .5rem; background: white; padding: .5rem; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+@media (max-width: 650px) {
+  .hero, .layout { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 1rem; padding-block: 2rem; }
+  #tabs { display: flex; overflow-x: auto; padding: .25rem; }
+  [role="tab"] { flex: 0 0 9.5rem; }
+}
+
