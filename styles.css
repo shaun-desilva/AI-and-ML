@@ -1,4 +1,5 @@
 :root {
+  --study-emphasis: #a61b29;
   font-family: "Segoe UI", system-ui, sans-serif;
   color: #242041;
   background: #f7f6fc;
@@ -43,6 +44,25 @@ summary { cursor: pointer; font-weight: 700; }
 details p { margin: .6rem 0 0; }
 pre { overflow-x: auto; padding: 1rem; background: #f1eef9; border-radius: .5rem; }
 img { max-width: 100%; height: auto; }
+.lesson-image { display: block; width: min(100%, 46rem); margin-block: 1rem .7rem; border: 1px solid #e3def2; border-radius: .75rem; }
+.study-figure { margin: 1.15rem 0 .8rem; padding: .9rem; border: 1px solid #ded6f2; border-radius: .75rem; background: #faf8ff; }
+.study-figure figcaption { margin-top: .6rem; font-size: .9rem; color: #51486d; }
+.study-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: flow; }
+.study-flow li { padding: .65rem; border-radius: .45rem; background: #eee7ff; font-weight: 650; counter-increment: flow; }
+.study-flow li::before { content: counter(flow) ". "; color: #5b3a98; }
+.study-nesting, .study-nesting div { padding: .6rem .85rem .7rem; border-radius: .65rem; background: #e9dfff; }
+.study-nesting > div { margin: .35rem 0 0 7%; background: #ded1ff; }
+.study-nesting > div > div { margin: .35rem 0 0 7%; background: #c7b2f9; }
+.study-tree { text-align: center; }
+.study-tree > strong, .study-tree span { display: inline-block; padding: .45rem .8rem; border-radius: .5rem; background: #eee7ff; }
+.study-tree > div { display: flex; justify-content: center; gap: .8rem; margin-top: .5rem; }
+.study-tree b { display: block; }
+.study-plot { position: relative; overflow: hidden; max-width: 34rem; height: clamp(8rem, 26vw, 12rem); border-left: 2px solid #8a7cae; border-bottom: 2px solid #8a7cae; background: #fff; background-image: repeating-linear-gradient(0deg, transparent 0 24%, #eee9f7 24% 25%); }
+.study-plot i { position: absolute; left: var(--x); bottom: var(--y); width: .6rem; height: .6rem; border-radius: 50%; transform: translate(-50%, 50%); background: #6a45af; z-index: 1; }
+.study-plot .point-b { background: #008578; }
+.study-plot .point-c { background: #b44464; }
+.study-plot .centre { border-radius: 0; background: #251c43; border: 1px solid #fff; transform: translate(-50%, 50%) rotate(45deg); }
+.study-plot-fit::before { content: ""; position: absolute; inset: 0; background: #087365; clip-path: polygon(3% 83%, 97% 23%, 97% 25%, 3% 85%); }
 .table-scroll, .equation { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .4rem .65rem; border: 1px solid #e3def2; }
@@ -70,6 +90,18 @@ dialog h2 { margin: 0; }
 .quiz output { display: inline-block; margin: .4rem .65rem; font-weight: 700; }
 .quiz fieldset p { margin: .55rem 0 0; color: #134d4a; font-weight: 650; }
 .equation { text-align: center; white-space: pre-wrap; }
+:is(#material, #guide-material) :is(p, li, td) > strong,
+:is(#material, #guide-material) .exam-question > summary,
+:is(#material, #guide-material) .key-equation {
+  color: var(--study-emphasis);
+}
+.key-equation {
+  margin-block: .75rem;
+  padding: .65rem .8rem;
+  border-left: .25rem solid var(--study-emphasis);
+  border-radius: .4rem;
+  background: #fff1f2;
+}
 #section-nav:not([hidden]) { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .6rem; margin: 1rem clamp(1rem, 4vw, 2rem) 0; font-weight: 650; }
 #section-picker { min-width: 0; padding: .45rem; border: 1px solid #9c86d8; border-radius: .5rem; background: white; color: inherit; font: inherit; }
 #material section { scroll-margin-top: 1rem; }

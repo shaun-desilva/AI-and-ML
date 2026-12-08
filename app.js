@@ -59,19 +59,24 @@ function renderSections(entries, destination, lectureId) {
     const section = element("section");
     section.id = destination.id + "-section-" + (index + 1);
     const body = element("div");
+    const html = entry.html.replace(
+      /<div class="equation">(?=[^<]*\\boxed\b)/g,
+      '<div class="equation key-equation">'
+    );
     const activity = activities[lectureId]?.[entry.heading.toLowerCase()];
     if (activity) {
       body.append(activity());
       const source = element("details");
       const notes = element("div");
-      notes.innerHTML = entry.html;
+      notes.innerHTML = html;
       source.append(element("summary", "Notes from the study chat"), notes);
       body.append(source);
     } else {
-      body.innerHTML = entry.html;
+      body.innerHTML = html;
     }
     if (/^Question \d+\s*[—:-]/i.test(entry.heading)) {
       const answer = element("details");
+      answer.className = "exam-question";
       answer.append(element("summary", entry.heading), body);
       section.append(answer);
     } else {
