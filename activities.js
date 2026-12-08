@@ -306,7 +306,7 @@ const activities = {
   },
   5: {
     "knapsack optimisation": () => selectionLab(["Capacity (kg)", 3, 15, 1, 8],
-      [["A", 2, 30], ["B", 3, 44], ["C", 4, 50], ["D", 5, 65], ["E", 6, 72]], "kg", "Rs."),
+      [["A", 2, 30], ["B", 3, 40], ["C", 4, 50], ["D", 5, 60], ["E", 1, 10]], "kg", "Rs."),
     "binary tournament simulator": () => lab(
       [["Candidate 1 (1 = A, 4 = D)", 1, 4, 1, 1], ["Candidate 2 (1 = A, 4 = D)", 1, 4, 1, 2]],
       (a, b) => {
@@ -327,6 +327,24 @@ const activities = {
     )
   },
   6: {
+    "travelling salesman problem simulator": () => {
+      const cities = [[0, 0], [2, 0], [3, 2], [1, 3], [-1, 2]];
+      const routes = [[0, 2, 1, 3, 4, 0], [0, 1, 2, 3, 4, 0], [0, 3, 2, 1, 4, 0], [0, 2, 4, 1, 3, 0]];
+      const distances = routes.map(route => route.slice(1).reduce((sum, city, i) => {
+        const [x1, y1] = cities[route[i]];
+        const [x2, y2] = cities[city];
+        return sum + Math.hypot(x1 - x2, y1 - y2);
+      }, 0));
+      const shortest = distances.indexOf(Math.min(...distances));
+      return lab([["Candidate route", 1, 4, 1, 1]], route => {
+        const tour = routes[route - 1].map(city => "ABCDE"[city]).join(" → ");
+        return "Illustrative route: " + tour + "\nDistance = " + format(distances[route - 1], 2) +
+          " · Shortest candidate = route " + (shortest + 1) + " (" + format(distances[shortest], 2) + ")";
+      }, { "Select shortest candidate route": () => [shortest + 1] }, undefined, route => [
+        { label: "Selected route", color: "#6439a8", points: routes[route - 1].map(city => cities[city]) },
+        { label: "Cities", color: "#087365", points: cities, dots: true }
+      ]);
+    },
     "search-space growth calculator": () => lab(
       [["Binary decisions", 1, 60, 1, 10]],
       n => "2^" + n + " = " + (2n ** BigInt(n)).toLocaleString() + " combinations"

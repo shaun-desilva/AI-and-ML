@@ -5,10 +5,38 @@ const material = document.querySelector("#material");
 const reviewButton = document.querySelector("#reviewed");
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
-const mobile = matchMedia("(max-width: 650px)");
 const progressKey = "exam-study-plan.reviewed.v1";
 const guide = document.querySelector("#guide");
 const sectionPicker = document.querySelector("#section-picker");
+const sectionNav = document.querySelector("#section-nav");
+const modeLinks = [...document.querySelectorAll("[data-mode]")];
+const modes = ["overview", "learn", "labs", "practice"];
+const topicNames = ["AI & machine learning", "Intelligent agents", "Search & optimisation",
+  "Mathematical optimisation", "Optimisation & genetic algorithms", "Complex problem solving",
+  "Genetic algorithms", "Distances & preprocessing", "Clustering & overfitting",
+  "Regression & model evaluation", "Neural networks & gradient descent", "Lecture unavailable",
+  "Artificial & convolutional networks", "Time series prediction"];
+const topicGroups = [
+  ["Foundations", [1, 2, 3]],
+  ["Optimisation", [4, 5, 6, 7]],
+  ["Preparing & evaluating data", [8, 9, 10]],
+  ["Neural networks & forecasting", [11, 12, 13, 14]]
+];
+const featuredLabs = {
+  1: "interactive machine learning model",
+  3: "water jug problem",
+  4: "production cost optimisation",
+  5: "knapsack optimisation",
+  6: "travelling salesman problem simulator",
+  7: "reinforcement learning environment",
+  8: "gower distance — 2024 past paper",
+  9: "k-means clustering simulator",
+  10: "learn all five evaluation metrics",
+  11: "train the machine manually",
+  13: "2d convolution simulator",
+  14: "interactive ar(2) prediction"
+};
+let mode = "";
 
 let active = 1;
 let reviewed = new Set();
@@ -25,29 +53,106 @@ function element(tag, text) {
   return node;
 }
 
-const buttons = Array.from({ length: lectureCount }, (_, index) => {
-  const id = index + 1;
-  const button = element("button");
-  button.type = "button";
-  button.id = "tab-" + id;
-  button.setAttribute("role", "tab");
-  button.setAttribute("aria-controls", "lesson");
-  button.addEventListener("click", () => select(id));
-  tabs.append(button);
-  return button;
-});
+const buttons = [];
+for (const [label, ids] of topicGroups) {
+  const group = element("div");
+  group.className = "topic-group";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", label);
+  const title = element("p", label);
+  title.setAttribute("aria-hidden", "true");
+  group.append(title);
+  for (const id of ids) {
+    const button = element("button");
+    button.type = "button";
+    button.id = "tab-" + id;
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-controls", "lesson");
+    button.addEventListener("click", () => select(id, true, true));
+    group.append(button);
+    buttons.push(button);
+  }
+  tabs.append(group);
+}
+
+function showMode(nextMode) {
+  mode = nextMode;
+  for (const name of modes) document.querySelector("#" + name + "-view").hidden = name !== mode;
+  for (const link of modeLinks) {
+    if (link.dataset.mode === mode) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+function lectureLink(id, text, suffix = "") {
+  const link = element("a", text);
+  link.href = "#lecture-" + id + suffix;
+  return link;
+}
+
+function buildDirectories() {
+  const map = document.querySelector("#course-map");
+  const labs = document.querySelector("#lab-directory");
+  const practice = document.querySelector("#practice-directory");
+  for (const [label, ids] of topicGroups) {
+    const group = element("section");
+    group.className = "map-group";
+    const cards = element("div");
+    cards.className = "map-cards";
+    group.append(element("h3", label), cards);
+    map.append(group);
+    for (const id of ids) {
+      const item = lessons[id];
+      const card = lectureLink(id);
+      card.className = "map-card";
+      card.id = "course-card-" + id;
+      const number = element("span", String(id).padStart(2, "0"));
+      number.className = "topic-number";
+      card.append(number, element("strong", topicNames[id - 1]));
+      cards.append(card);
+      if (!item) continue;
+      const activityTitles = activities[id] || {};
+      const labLinks = item.sections.flatMap((section, index) => {
+        return activityTitles[section.heading.toLowerCase()]
+          ? [lectureLink(id, section.heading, "/section-" + (index + 1))]
+          : [];
+      });
+      if (labLinks.length) {
+        const set = studyDisclosure("Lecture " + id + " · " + topicNames[id - 1] + " (" + labLinks.length + ")");
+        const list = element("ul");
+        list.className = "directory-links";
+        for (const link of labLinks) {
+          const li = element("li");
+          li.append(link);
+          list.append(li);
+        }
+        set.content.append(list);
+        labs.append(set.details);
+      }
+      if (item.quiz?.length || recallQuestions[id]?.length) {
+        const description = item.quiz?.length ? item.quiz.length + " quiz questions" : "Recall questions";
+        const row = lectureLink(id, undefined, "/practice");
+        row.className = "practice-row";
+        row.append(number.cloneNode(true), element("strong", topicNames[id - 1]), element("span", description));
+        practice.append(row);
+      }
+    }
+  }
+}
 
 function refreshProgress() {
   document.querySelector("#progress").value = reviewed.size;
-  document.querySelector("#progress-text").textContent = reviewed.size + " of " + lectureCount + " reviewed";
+  document.querySelector("#progress-text").textContent = reviewed.size + " of " + Object.keys(lessons).length;
   buttons.forEach((button, index) => {
     const id = index + 1;
     const label = "Lecture " + id;
     const done = reviewed.has(id);
     const title = lessons[id]?.title;
-    const subtitle = title || "Material unavailable";
-    button.replaceChildren(element("strong", done ? label + " ✓" : label), element("small", subtitle));
+    const number = element("span", done ? "✓" : String(id).padStart(2, "0"));
+    number.className = "topic-number";
+    button.replaceChildren(number, element("span", topicNames[index]));
     button.setAttribute("aria-label", [label, title, done ? "reviewed" : ""].filter(Boolean).join(", "));
+    document.querySelector("#course-card-" + id).classList.toggle("is-reviewed", done);
   });
   reviewButton.textContent = reviewed.has(active) ? "Undo reviewed" : "Mark as reviewed";
   reviewButton.setAttribute("aria-pressed", String(reviewed.has(active)));
@@ -63,12 +168,16 @@ function renderSections(entries, destination, lectureId) {
       /<div class="equation">(?=[^<]*\\boxed\b)/g,
       '<div class="equation key-equation">'
     );
-    const activity = activities[lectureId]?.[entry.heading.toLowerCase()];
+    const activity = lectureId === undefined && entry.heading === "Confusion matrix simulator"
+      ? activities[10]["learn all five evaluation metrics"]
+      : activities[lectureId]?.[entry.heading.toLowerCase()];
     if (activity) {
       body.append(activity());
       const source = element("details");
       const notes = element("div");
-      notes.innerHTML = html;
+      notes.innerHTML = html
+        .replace(/<blockquote>(?:(?!<\/blockquote>)[\s\S])*?Current value unavailable\.(?:(?!<\/blockquote>)[\s\S])*?<\/blockquote>/gi, "")
+        .replace(/<p>(?:[^<]*Current selection unavailable\.|\[Input value unavailable\]|\[(?:Reset(?: [^<\]]+)?|Next step|Previous|Select shortest candidate route|Show optimal (?:model|solution|selection))\])<\/p>/gi, "");
       source.append(element("summary", "Notes from the study chat"), notes);
       body.append(source);
     } else {
@@ -93,7 +202,7 @@ function typeset(destination) {
   }).catch(() => {});
 }
 
-function renderQuiz(questions, id) {
+function renderQuiz(questions, id, label) {
   const section = element("section");
   const form = element("form");
   form.className = "quiz";
@@ -135,7 +244,8 @@ function renderQuiz(questions, id) {
     });
     feedback.textContent = score + " of " + questions.length + " correct · " + answered + " answered";
   });
-  section.append(element("h3", id === 3 ? "Lectures 2 and 3 mini-test" : "Lecture " + id + " mini-test"), form);
+  const title = label || (id === 3 ? "Lectures 2 and 3 mini-test" : "Lecture " + id + " mini-test");
+  section.append(element("h3", title), form);
   return section;
 }
 
@@ -173,8 +283,18 @@ function renderChecklist(items, id) {
   return section;
 }
 
-function select(id, writeHash = true) {
+function studyDisclosure(title) {
+  const details = element("details");
+  details.className = "study-disclosure";
+  const content = element("div");
+  details.append(element("summary", title), content);
+  return { details, content };
+}
+
+function select(id, writeHash = true, moveFocus = false) {
   active = id;
+  showMode("learn");
+  document.querySelector("#learn-link").href = "#lecture-" + id;
   const content = lessons[id];
   buttons.forEach((button, index) => {
     const selected = index === id - 1;
@@ -192,28 +312,80 @@ function select(id, writeHash = true) {
   document.querySelector("#study-tools").hidden = !content;
 
   window.MathJax?.typesetClear?.([material]);
-  renderSections(content?.sections || [], material, id);
+  material.replaceChildren();
+  sectionNav.hidden = true;
+  if (content) {
+    const [scenario, ...steps] = lessonStarters[id - 1];
+    const starter = element("section");
+    starter.className = "lesson-starter";
+    const flow = element("ol");
+    flow.className = "lesson-flow";
+    for (const step of steps) flow.append(element("li", step));
+    starter.append(element("h3", "Start with an example"), element("p", scenario), flow);
+    material.append(starter);
+    const essentials = element("section");
+    essentials.className = "quick-review";
+    const points = element("ul");
+    for (const [label, text] of quickReview[id]) {
+      const point = element("li");
+      point.append(element("strong", label), element("span", text));
+      points.append(point);
+    }
+    essentials.append(element("h3", "What to understand"), points);
+    material.append(essentials);
+    const links = element("div");
+    links.className = "lesson-actions";
+    const labIndex = content.sections.findIndex(section => section.heading.toLowerCase() === featuredLabs[id]);
+    if (labIndex >= 0) {
+      const lab = lectureLink(id, "Try the example", "/section-" + (labIndex + 1));
+      lab.className = "action-link primary";
+      links.append(lab);
+    }
+    if (content.quiz?.length || recallQuestions[id]?.length) {
+      const practice = lectureLink(id, "Test yourself", "/practice");
+      practice.className = "action-link secondary";
+      links.append(practice);
+    }
+    material.append(links);
+    const notes = element("section");
+    notes.className = "lecture-details";
+    const notesContent = element("div");
+    notesContent.id = "lecture-notes";
+    renderSections(content.sections, notesContent, id);
+    notes.append(element("h3", "Full notes, diagrams and activities"), sectionNav, notesContent);
+    sectionNav.hidden = false;
+    material.append(notes);
+  }
   const firstOption = element("option", "Choose a heading");
   firstOption.value = "";
   sectionPicker.replaceChildren(firstOption);
   for (const [index, entry] of (content?.sections || []).entries()) {
     if (!/^[\p{L}\p{N}]/u.test(entry.heading)) continue;
     const option = element("option", entry.heading);
-    option.value = "material-section-" + (index + 1);
+    option.value = "lecture-notes-section-" + (index + 1);
     sectionPicker.append(option);
   }
-  document.querySelector("#section-nav").hidden = sectionPicker.children.length < 2;
-  if (content?.quiz?.length) material.append(renderQuiz(content.quiz, id));
-  if (content?.checklist?.length) material.append(renderChecklist(content.checklist, id));
+  sectionNav.hidden = sectionPicker.children.length < 2;
+  if (content?.quiz?.length) {
+    const quiz = studyDisclosure("Take the mini-test");
+    quiz.details.id = "lecture-practice";
+    quiz.content.append(renderQuiz(content.quiz, id, content.quizTitle));
+    material.append(quiz.details);
+  }
+  if (content?.checklist?.length) {
+    const checklist = studyDisclosure("Study checklist");
+    checklist.content.append(renderChecklist(content.checklist, id));
+    material.append(checklist.details);
+  }
   if (recallQuestions[id]?.length) {
-    const practice = element("section");
-    practice.append(element("h3", "Check your understanding"));
+    const practice = studyDisclosure("Quick recall questions");
+    if (!content?.quiz?.length) practice.details.id = "lecture-practice";
     for (const [prompt, answer] of recallQuestions[id]) {
       const card = element("details");
       card.append(element("summary", prompt), element("p", answer));
-      practice.append(card);
+      practice.content.append(card);
     }
-    material.append(practice);
+    material.append(practice.details);
   }
 
   previous.disabled = id === 1;
@@ -221,26 +393,48 @@ function select(id, writeHash = true) {
   refreshProgress();
   typeset(material);
   if (writeHash) location.hash = "lecture-" + id;
+  if (moveFocus) {
+    lesson.focus({ preventScroll: true });
+    lesson.scrollIntoView({ block: "start" });
+  }
 }
 
 function syncHash() {
-  const id = Number(/^#lecture-(\d+)$/.exec(location.hash)?.[1]);
+  const route = /^#lecture-(\d+)(?:\/(section-\d+|practice))?$/.exec(location.hash);
+  const id = Number(route?.[1]);
   if (id >= 1 && id <= lectureCount) {
-    if (id !== active) select(id, false);
-  } else if (!location.hash && active !== 1) {
-    select(1, false);
+    const changed = id !== active || mode !== "learn";
+    if (changed) select(id, false, !route[2]);
+    if (route[2] === "practice") {
+      jumpTo(document.getElementById("lecture-practice"), true);
+    } else if (route[2]) {
+      jumpTo(document.getElementById("lecture-notes-" + route[2]));
+    }
+  } else {
+    const page = location.hash.slice(1);
+    if (page === "main") return;
+    const nextMode = modes.includes(page) && page !== "learn" ? page : "overview";
+    if (mode !== nextMode) {
+      showMode(nextMode);
+      if (page) jumpTo(document.querySelector("#main"));
+    }
   }
 }
-function orientTabs() {
-  tabs.setAttribute("aria-orientation", mobile.matches ? "horizontal" : "vertical");
+
+function jumpTo(section, open = false) {
+  if (!section) return;
+  if (open) section.open = true;
+  section.tabIndex = -1;
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ block: "start" });
 }
 
 tabs.addEventListener("keydown", event => {
-  const forward = mobile.matches ? "ArrowRight" : "ArrowDown";
-  const backward = mobile.matches ? "ArrowLeft" : "ArrowUp";
+  const focusedId = buttons.indexOf(event.target) + 1;
+  if (!focusedId) return;
   let id;
-  if (event.key === forward) id = active % lectureCount + 1;
-  else if (event.key === backward) id = (active + lectureCount - 2) % lectureCount + 1;
+  if (event.key === "ArrowDown") id = focusedId % lectureCount + 1;
+  else if (event.key === "ArrowUp") id = (focusedId + lectureCount - 2) % lectureCount + 1;
   else if (event.key === "Home") id = 1;
   else if (event.key === "End") id = lectureCount;
   else return;
@@ -259,15 +453,10 @@ reviewButton.addEventListener("click", () => {
   }
   refreshProgress();
 });
-previous.addEventListener("click", () => { select(active - 1); lesson.focus(); });
-next.addEventListener("click", () => { select(active + 1); lesson.focus(); });
-mobile.addEventListener("change", orientTabs);
+previous.addEventListener("click", () => select(active - 1, true, true));
+next.addEventListener("click", () => select(active + 1, true, true));
 sectionPicker.addEventListener("change", () => {
-  const section = document.getElementById(sectionPicker.value);
-  if (!section) return;
-  section.tabIndex = -1;
-  section.focus({ preventScroll: true });
-  section.scrollIntoView({ block: "start" });
+  jumpTo(document.getElementById(sectionPicker.value));
 });
 document.querySelector("#open-guide").addEventListener("click", () => {
   guide.showModal();
@@ -276,7 +465,11 @@ document.querySelector("#open-guide").addEventListener("click", () => {
 document.querySelector("#math-renderer").addEventListener("load", () => typeset(material));
 window.addEventListener("hashchange", syncHash);
 renderSections(examGuide, document.querySelector("#guide-material"));
-orientTabs();
-select(1, false);
+buildDirectories();
+buttons[0].tabIndex = 0;
+buttons.slice(1).forEach(button => { button.tabIndex = -1; });
+buttons.forEach(button => button.setAttribute("aria-selected", "false"));
+refreshProgress();
+if (matchMedia("(max-width: 740px)").matches) document.querySelector("#lecture-menu").open = false;
 syncHash();
 

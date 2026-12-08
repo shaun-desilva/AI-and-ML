@@ -3,32 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#252052">
-  <title>Machine Learning · Exam Study Plan</title>
+  <meta name="theme-color" content="#17332e">
+  <title>Machine Learning Study Studio</title>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./lessons.js"></script>
   <script defer src="./early-lectures.js"></script>
+  <script defer src="./quick-review.js"></script>
   <script defer src="./activities.js"></script>
   <script defer src="./app.js"></script>
   <script defer id="math-renderer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
-  <a class="skip" href="#lesson">Skip to lecture</a>
-  <header>
-    <div class="wrap hero">
-      <div><p class="eyebrow">IMIT 53302 · MASTER OF INFORMATION TECHNOLOGY</p><h1>Machine Learning</h1>
-      <p>Exam Study Plan · University of Kelaniya</p>
-      <button type="button" id="open-guide">Open exam study guide</button></div>
-      <div class="progress-card">
-        <label for="progress">Study progress</label>
-        <strong id="progress-text">0 of 14 reviewed</strong>
-        <progress id="progress" max="14" value="0"></progress>
-      </div>
+  <a class="skip" href="#main">Skip to study content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#overview" class="brand">
+        <span class="brand-mark" aria-hidden="true">ML</span>
+        <span>Machine Learning<small>IMIT 53302</small></span>
+      </a>
+      <nav class="mode-nav" aria-label="Study modes">
+        <a href="#overview" data-mode="overview">Overview</a>
+        <a href="#lecture-1" data-mode="learn" id="learn-link">Learn</a>
+        <a href="#labs" data-mode="labs">Labs</a>
+        <a href="#practice" data-mode="practice">Practice</a>
+      </nav>
+      <button type="button" id="open-guide">Exam guide</button>
     </div>
   </header>
   <main class="wrap layout">
-    <aside><h2 id="lecture-label">Lectures</h2><div id="tabs" role="tablist" aria-orientation="vertical" aria-labelledby="lecture-label"></div></aside>
-    <div>
+    <aside class="sidebar">
+      <details id="lecture-menu" open>
+        <summary id="lecture-label">Course topics</summary>
+        <div id="tabs" role="tablist" aria-orientation="vertical" aria-labelledby="lecture-label"></div>
+      </details>
+      <div class="progress-card">
+        <label for="progress">Lectures reviewed</label>
+        <strong id="progress-text">0 of 13</strong>
+        <progress id="progress" max="13" value="0"></progress>
+      </div>
+    </aside>
+    <div id="main" tabindex="-1">
+      <section id="overview-view" hidden>
+        <div class="course-intro">
+          <div class="course-intro-copy">
+            <p class="eyebrow">Master of Information Technology</p>
+            <h1>Machine Learning</h1>
+            <p>Start with a real problem, see how a model solves it, then test your understanding.</p>
+            <div class="intro-actions">
+              <a class="action-link primary" href="#lecture-1" id="start-learning">Start with Lecture 1</a>
+              <a class="action-link secondary" href="#labs">Explore the labs</a>
+            </div>
+          </div>
+          <figure class="hero-example">
+            <figcaption>Example · Predicting exam marks</figcaption>
+            <div class="example-plot" role="img" aria-label="Five observations and a fitted line show that predicted marks rise with study hours.">
+              <div class="example-line"></div>
+              <i style="--x: 15%; --y: 25%"></i><i style="--x: 32%; --y: 38%"></i><i style="--x: 47%; --y: 48%"></i><i style="--x: 65%; --y: 61%"></i><i style="--x: 82%; --y: 76%"></i>
+            </div>
+            <div class="example-caption"><span>Study hours →</span><strong>Predicted mark = 10 × hours + 20</strong></div>
+          </figure>
+        </div>
+        <section class="course-map" aria-labelledby="map-heading">
+          <h2 id="map-heading">Course map</h2>
+          <div id="course-map"></div>
+        </section>
+      </section>
+      <section id="labs-view" class="directory" hidden>
+        <div class="directory-heading"><h1>Interactive labs</h1><p>Change one input at a time and observe what happens.</p></div>
+        <div id="lab-directory"></div>
+      </section>
+      <section id="practice-view" class="directory" hidden>
+        <div class="directory-heading"><h1>Exam practice</h1><p>Try a lecture quiz or use the exam guide to choose what to revise.</p></div>
+        <div id="practice-directory"></div>
+      </section>
+      <div id="learn-view" hidden>
       <article id="lesson" role="tabpanel" tabindex="0">
         <div class="lesson-header"><p id="lecture-number" class="eyebrow"></p><h2 id="title"></h2></div>
         <p id="source-status" hidden></p>
@@ -42,10 +90,11 @@
         <button id="previous" type="button">← Previous lecture</button>
         <button id="next" type="button">Next lecture →</button>
       </nav>
+      </div>
     </div>
   </main>
   <dialog id="guide" aria-labelledby="guide-title">
-    <form method="dialog"><h2 id="guide-title">Exam study guide</h2><button autofocus>Close</button></form>
+    <form method="dialog" class="dialog-header"><h2 id="guide-title">Exam study guide</h2><button autofocus>Close</button></form>
     <div id="guide-material"></div>
   </dialog>
   <noscript><p class="wrap">Enable JavaScript to browse lectures and track your progress.</p></noscript>
