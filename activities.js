@@ -55,7 +55,7 @@ function lab(controls, calculate, actions = {}, reset, chart) {
   return card;
 }
 
-function drawSeries(canvas, series) {
+function drawSeries(canvas, series, axes) {
   const context = canvas.getContext?.("2d");
   if (!context) return;
   const { width, height } = canvas;
@@ -64,19 +64,32 @@ function drawSeries(canvas, series) {
   const maxX = Math.max(...all.map(p => p[0]));
   const minY = Math.min(...all.map(p => p[1]));
   const maxY = Math.max(...all.map(p => p[1]));
-  const x = value => 58 + (value - minX) / (maxX - minX || 1) * (width - 86);
-  const y = value => height - 48 - (value - minY) / (maxY - minY || 1) * (height - 78);
+  const left = axes ? 76 : 58;
+  const x = value => left + (value - minX) / (maxX - minX || 1) * (width - left - 28);
+  const bottom = axes ? 85 : 48;
+  const top = axes ? 43 : 30;
+  const y = value => height - bottom - (value - minY) / (maxY - minY || 1) * (height - bottom - top);
   context.clearRect(0, 0, width, height);
-  context.font = "16px system-ui";
+  context.font = (axes ? "18" : "16") + "px system-ui";
   for (let i = 0; i <= 4; i++) {
     const value = minY + (maxY - minY) * i / 4;
     context.strokeStyle = "#d5dfde";
     context.beginPath();
-    context.moveTo(58, y(value));
+    context.moveTo(left, y(value));
     context.lineTo(width - 28, y(value));
     context.stroke();
     context.fillStyle = "#242041";
     context.fillText(format(value, 1), 8, y(value) + 5);
+  }
+  if (axes) {
+    context.fillText(axes[1], 8, 25);
+    context.textAlign = "center";
+    for (let i = 0; i <= 4; i++) {
+      const value = minX + (maxX - minX) * i / 4;
+      context.fillText(format(value, 1), x(value), height - 62);
+    }
+    context.fillText(axes[0], width / 2, height - 37);
+    context.textAlign = "left";
   }
   series.forEach(({ label, color, points, dots }, index) => {
     context.beginPath();
@@ -91,7 +104,7 @@ function drawSeries(canvas, series) {
     });
     if (dots) context.fill();
     else context.stroke();
-    context.fillText(label, 58 + 215 * index, height - 15);
+    context.fillText(label, left + (axes ? (width - left) / series.length : 215) * index, height - 12);
   });
 }
 
@@ -150,7 +163,7 @@ function selectionLab(capacity, options, quantity, benefit) {
     return options.reduce(([cost, value], [, itemCost, itemValue], index) =>
       [cost + bits[index] * itemCost, value + bits[index] * itemValue], [0, 0]);
   }
-  return lab([capacity, ...controls], (limit, ...bits) => {
+  const simulator = lab([capacity, ...controls], (limit, ...bits) => {
     const [cost, value] = totals(bits);
     return "Illustrative dataset · Selection [" + bits.join(", ") + "]\nTotal: " + cost + " " +
       quantity + " / " + limit + " allowed · " + value + " " + benefit + "\n" +
@@ -170,6 +183,13 @@ function selectionLab(capacity, options, quantity, benefit) {
       return [limit, ...best];
     }
   });
+  const table = renderLectureVisual({
+    title: "Available choices",
+    rows: [["Item", quantity, benefit], ...options.map(([name, cost, value]) => [name, String(cost), String(value)])],
+    description: "Set an item to 1 to include it or 0 to leave it out."
+  });
+  simulator.prepend(table);
+  return simulator;
 }
 
 function reinforcementLab() {

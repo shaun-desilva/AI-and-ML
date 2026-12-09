@@ -161,6 +161,24 @@ dialog h2 { margin: 0; }
 .lesson-starter { margin-bottom: 1.4rem; }
 .lesson-starter h3, .quick-review h3 { margin-bottom: .42rem; }
 .lesson-starter > p { font-size: 1.08rem; margin-bottom: .75rem; }
+.lecture-visual { margin: 0 0 1.35rem; padding: clamp(.65rem, 2vw, 1.1rem); border: 1px solid #cbded3; border-radius: .75rem; background: #f6faf5; }
+.lecture-visual figcaption { margin-bottom: .6rem; color: #234735; font-size: 1.08rem; font-weight: 750; }
+.lecture-visual canvas { display: block; max-width: min(100%, 39rem); height: auto; border-radius: .4rem; background: #fff; }
+.lecture-visual img { display: block; width: min(100%, 28rem); height: auto; padding: .5rem; border-radius: .4rem; background: #fff; }
+.lecture-visual .visual-caption { margin: .65rem 0 0; color: var(--muted); }
+.lecture-visual th { background: #e6efe6; }
+.lecture-visual td, .lecture-visual th { border-color: #ceded1; }
+.lecture-visual .visual-highlight td, .lecture-visual .visual-highlight th { color: var(--study-emphasis); background: #fff2ee; font-weight: 700; }
+.visual-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.visual-steps li { padding: .55rem .65rem; border: 1px solid #d8e5d7; border-radius: .4rem; background: #fff; }
+.visual-steps li strong, .visual-steps li span { display: block; }
+.visual-bars { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.visual-bars li { display: grid; grid-template-columns: minmax(2.5rem, 11rem) minmax(2rem, 1fr) 2rem; align-items: center; gap: .5rem; }
+.visual-bar { height: .7rem; border-radius: 1rem; background: linear-gradient(to right, #26735b var(--value), #e2eee5 var(--value)); }
+.visual-matrices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .75rem; margin: 0 0 .55rem; }
+.visual-matrices table { max-width: 10rem; text-align: center; }
+.visual-matrices caption { font-weight: 700; text-align: left; }
+.visual-matrices td { padding: .22rem .35rem; background: #fff; font-variant-numeric: tabular-nums; }
 .lesson-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .lesson-flow li { padding: .58rem .65rem; border-radius: .42rem; background: #e9f4e6; color: #235444; font-weight: 670; }
 .lesson-flow li + li::before { content: "→ "; color: #38664d; }

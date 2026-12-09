@@ -183,6 +183,16 @@ function renderSections(entries, destination, lectureId) {
     } else {
       body.innerHTML = html;
     }
+    if (lectureId === 4 && entry.heading === "Important — What We Still Need to Study") {
+      const button = element("button", "Open extra exam practice");
+      button.type = "button";
+      button.addEventListener("click", () => {
+        openExamGuide();
+        jumpTo(document.getElementById("extra-exam-practice"));
+      });
+      body.append(button);
+    }
+    if (entry.heading === "Extra exam practice") section.id = "extra-exam-practice";
     if (/^Question \d+\s*[—:-]/i.test(entry.heading)) {
       const answer = element("details");
       answer.className = "exam-question";
@@ -190,6 +200,8 @@ function renderSections(entries, destination, lectureId) {
       section.append(answer);
     } else {
       if (entry.heading) section.append(element("h3", entry.heading));
+      const visual = lectureId && sectionVisuals[entry.heading];
+      if (visual) section.append(renderLectureVisual(visual));
       section.append(body);
     }
     destination.append(section);
@@ -323,6 +335,7 @@ function select(id, writeHash = true, moveFocus = false) {
     for (const step of steps) flow.append(element("li", step));
     starter.append(element("h3", "Start with an example"), element("p", scenario), flow);
     material.append(starter);
+    material.append(renderLectureVisual(lectureVisuals[id]));
     const essentials = element("section");
     essentials.className = "quick-review";
     const points = element("ul");
@@ -458,13 +471,14 @@ next.addEventListener("click", () => select(active + 1, true, true));
 sectionPicker.addEventListener("change", () => {
   jumpTo(document.getElementById(sectionPicker.value));
 });
-document.querySelector("#open-guide").addEventListener("click", () => {
+function openExamGuide() {
   guide.showModal();
   typeset(document.querySelector("#guide-material"));
-});
+}
+document.querySelector("#open-guide").addEventListener("click", openExamGuide);
 document.querySelector("#math-renderer").addEventListener("load", () => typeset(material));
 window.addEventListener("hashchange", syncHash);
-renderSections(examGuide, document.querySelector("#guide-material"));
+renderSections([...examGuide, ...extraExamPractice], document.querySelector("#guide-material"));
 buildDirectories();
 buttons[0].tabIndex = 0;
 buttons.slice(1).forEach(button => { button.tabIndex = -1; });

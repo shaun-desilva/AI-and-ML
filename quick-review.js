@@ -315,3 +315,34 @@ const lessonStarters = [
     "Forecast the next value"
   ]
 ];
+const extraExamPractice = [
+  {
+    heading: "Extra exam practice",
+    html: "<p>These short worked examples cover topics flagged in the past-paper guide.</p>"
+  },
+  {
+    heading: "Decision trees and information gain",
+    html: `<p><strong>Entropy measures label uncertainty.</strong> A group with four passes and four fails has entropy 1 bit. A group whose labels all match has entropy 0.</p>
+<p><strong>Worked split:</strong> A question sends three passes and one fail left, and one pass and three fails right. Both groups have entropy about 0.811. The weighted child entropy is also 0.811, so information gain is 1 − 0.811 ≈ <strong>0.189 bits</strong>.</p>
+<p>A random forest combines predictions from many trees trained with bootstrap samples and random feature choices.</p>`
+  },
+  {
+    heading: "Association rules and Apriori",
+    html: `<p>In 20 baskets, bread appears in 8, milk in 10, and both in 6. For the rule bread → milk:</p>
+<ul><li><strong>Support:</strong> 6 ÷ 20 = 30% of all baskets.</li><li><strong>Confidence:</strong> 6 ÷ 8 = 75% of bread baskets.</li><li><strong>Lift:</strong> 0.75 ÷ (10 ÷ 20) = 1.5. Milk is 1.5 times as common in bread baskets as it is overall.</li></ul>
+<p><strong>Apriori:</strong> An infrequent itemset cannot have a frequent superset. Use that rule to prune candidates.</p>`
+  },
+  {
+    heading: "Data science fundamentals",
+    html: `<p><strong>The three Vs:</strong> Volume means how much data there is. Velocity means how quickly it arrives or must be processed. Variety means how many forms it takes.</p>
+<p><strong>TDSP stages:</strong> Business understanding → data acquisition and understanding → modelling → deployment → customer acceptance.</p>
+<p><strong>Feature engineering</strong> creates useful inputs, such as monthly spending from transaction records. <strong>Feature selection</strong> chooses which existing inputs to keep.</p>`
+  },
+  {
+    heading: "Choosing an algorithm",
+    html: `<ul><li><strong>Logistic regression:</strong> A baseline for binary outcomes, such as churn, that yields estimated probabilities.</li>
+<li><strong>K-nearest neighbours:</strong> Predict from similar examples. Scale numeric features when they have different ranges.</li>
+<li><strong>Decision tree:</strong> Follow rules that can be inspected. Limit depth or prune to curb overfitting.</li>
+<li><strong>Random forest:</strong> Combine trees for a more stable prediction. Explaining an individual prediction can take extra work.</li></ul>`
+  }
+];
